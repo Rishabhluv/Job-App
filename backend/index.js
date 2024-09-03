@@ -20,12 +20,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));
 app.use(cookieParser());
-const corsoption = {
-  origin: "http://localhost:5173",
-  credentials: true,
-};
 
-app.use(cors(corsoption));
+app.use(cors({}));
 
 const PORT = process.env.PORT || 4000;
 
