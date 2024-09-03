@@ -18,7 +18,7 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.resolve(__dirname, "../frontend/dist")));
+app.use(express.static(path.resolve(__dirname, "dist")));
 app.use(cookieParser());
 
 app.use(cors({}));
@@ -26,7 +26,7 @@ app.use(cors({}));
 const PORT = process.env.PORT || 4000;
 
 app.get("/*", function (req, res) {
-  res.sendFile(path.join(__dirname, "../dist/index.html"), function (err) {
+  res.sendFile(path.join(__dirname, "./dist/index.html"), function (err) {
     if (err) {
       res.status(500).send(err);
     }
