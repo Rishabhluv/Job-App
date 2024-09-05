@@ -10,8 +10,8 @@ import {
 const router = express.Router();
 
 router.route("/register").post(authenticated, registerCompany);
-router.route("/get").get(authenticated, getCompany);
-router.route("/get/:id").get(authenticated, getCompanyById);
+router.route("/get").get(getCompany);
+router.route("/get/:id").get(getCompanyById);
 router.route("/update/:id").put(authenticated, updateCompany);
 
 export default router;

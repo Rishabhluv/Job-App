@@ -96,7 +96,7 @@ const appRouter = createBrowserRouter([
 function App() {
   return (
     <div>
-      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
       <RouterProvider router={appRouter} />
       </ThemeProvider>
     </div>
