@@ -29,6 +29,12 @@ app.use(cors(corsoption));
 
 const PORT = process.env.PORT || 4000;
 
+
+app.use("/api/v1/user", userRoute); // http://localhost:5000/api/v1/user/register
+app.use("/api/v1/company", companyRoute);
+app.use("/api/v1/job", jobRoute);
+app.use("/api/v1/application", applicationRoute);
+
 app.get("/*", function (req, res) {
   res.sendFile(
     path.join(__dirname, "../frontend/dist/index.html"),
@@ -39,11 +45,6 @@ app.get("/*", function (req, res) {
     }
   );
 });
-
-app.use("/api/v1/user", userRoute); // http://localhost:5000/api/v1/user/register
-app.use("/api/v1/company", companyRoute);
-app.use("/api/v1/job", jobRoute);
-app.use("/api/v1/application", applicationRoute);
 
 app.listen(PORT, () => {
   console.log(`Server Running at port ${PORT}`);
